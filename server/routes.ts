@@ -61,7 +61,7 @@ export async function registerRoutes(
               parts: [
                 {
                   inlineData: {
-                    mimeType: "audio/mp3", // Assuming mp3/wav common formats, Gemini is flexible
+                    mimeType: "audio/mp3",
                     data: cleanBase64,
                   },
                 },
@@ -71,7 +71,7 @@ export async function registerRoutes(
           ],
         });
         
-        generatedSummary = response.response.text() || "Could not generate summary.";
+        generatedSummary = response.text || "Could not generate summary.";
       } else {
         // Handle Text Summary
         const response = await ai.models.generateContent({
@@ -84,7 +84,7 @@ export async function registerRoutes(
           ],
         });
 
-        generatedSummary = response.response.text() || "Could not generate summary.";
+        generatedSummary = response.text || "Could not generate summary.";
       }
 
       const newSummary = await storage.createSummary({
